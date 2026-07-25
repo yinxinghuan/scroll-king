@@ -1,0 +1,5 @@
+Scroll King adapts “Scroll King (PURE CSS)” by Ben Evans / Ivorjetski:
+https://codepen.io/ivorjetski/full/VwOraXv
+
+Upstream code is used under the MIT License according to CodePen’s default
+license for public Pens at the captured date. Copyright remains with the author.
