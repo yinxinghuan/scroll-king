@@ -17,8 +17,10 @@ screen *, screen *:before, screen *:after {
   box-sizing: border-box;
   content: "";
   display: block;
+  -webkit-transform-style: preserve-3d;
   transform-style: preserve-3d;
   position: relative;
+  -webkit-perspective: 200rem;
   perspective: 200rem;
 }
 
@@ -102,6 +104,12 @@ back {
   bottom: 0;
   right: 0;
   margin: auto;
+}
+
+front, front *, front *:before, front *:after,
+back, back:before, back:after {
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
 }
 
 shadow {

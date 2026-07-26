@@ -25,6 +25,9 @@
 
 牌体 rem 基准为 `min(0.7vh, (100vw - 24px) / 96)`，旋转至横向时也不会超出窄屏；
 `start` 与 `scroll` 两层使用同一网格中心和上下安全留白，避免双牌层错位。
+牌的 `front`、`back` 及正面所有纯 CSS 子图形统一启用标准与 `-webkit-` 前缀的
+`backface-visibility:hidden`；3D 场景同时声明两套 `transform-style` 与 `perspective`，
+防止 iOS WebKit 在斜向翻转时把正面国王错误绘制到蓝色牌背上。
 
 ## 4. 扩展点
 

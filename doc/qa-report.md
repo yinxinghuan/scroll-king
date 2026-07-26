@@ -43,3 +43,21 @@
 - 证据位于 `_qa/ui/after-390x844-*.png` 与 `_qa/ui/after-320x568-*.png`。
 
 结论：本次 P0 / P1 回归均已修复。
+
+## 2026-07-26 iOS 正反面穿透回归
+
+### 用户证据
+
+- iPhone 内嵌 WebKit 的斜向牌背同时出现蓝色背纹、红心角标与国王正面图形。
+- 同一轮另一角度的正面仍可见，说明素材本身存在，问题是 3D 层背面未被 WebKit
+  正确剔除，而不是牌面资源缺失。
+
+### 修复与复验
+
+1. `front`、`back`、正面全部子元素及伪元素增加标准与 `-webkit-` 前缀的
+   `backface-visibility:hidden`。
+2. 3D 场景补齐 `-webkit-transform-style:preserve-3d` 与 `-webkit-perspective`。
+3. 在 390×844、320×568 的 1/8、1/4、3/8、1/2、5/8、3/4、7/8 全角度复验；
+   正面与牌背互斥显示，牌体边界和内部滚动修复保持不变。
+
+证据位于 `_qa/ui/layer-before-*` 与 `_qa/ui/layer-after-*`。
