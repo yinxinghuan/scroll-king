@@ -7,6 +7,7 @@ const baselineMode = query.get('baseline') === '1';
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const upstreamRoot = document.querySelector('#upstreamRoot');
 const progressLine = document.querySelector('#progress');
+const scrollSurface = document.querySelector('#scrollSurface');
 const ghost = document.querySelector('#ghost');
 const settled = document.querySelector('#settled');
 upstreamRoot.innerHTML = upstreamMarkup;
@@ -18,12 +19,13 @@ let completed = false;
 let settledTimer = 0;
 
 function maxScroll() {
-  return Math.max(1, document.documentElement.scrollHeight - innerHeight);
+  return Math.max(1, scrollSurface.scrollHeight - scrollSurface.clientHeight);
 }
 
 function updateProgress() {
-  const progress = Math.max(0, Math.min(1, scrollY / maxScroll()));
+  const progress = Math.max(0, Math.min(1, scrollSurface.scrollTop / maxScroll()));
   progressLine.style.transform = `scaleY(${progress})`;
+  scrollSurface.setAttribute('aria-valuenow', String(Math.round(progress * 100)));
   if (!baselineMode && progress >= .98 && !completed) {
     completed = true;
     settled.classList.add('sk-settled--show');
@@ -50,17 +52,17 @@ function runGhostDemo() {
     if (userActed) return;
     const t = Math.min(1, (now - started) / duration);
     const wave = Math.sin(Math.PI * t);
-    scrollTo(0, target * wave);
+    scrollSurface.scrollTo(0, target * wave);
     if (t < 1) ghostFrame = requestAnimationFrame(frame);
     else {
-      scrollTo(0, 0);
+      scrollSurface.scrollTo(0, 0);
       ghost.classList.remove('sk-ghost--show');
     }
   };
   ghostFrame = requestAnimationFrame(frame);
 }
 
-addEventListener('scroll', updateProgress, { passive: true });
+scrollSurface.addEventListener('scroll', updateProgress, { passive: true });
 addEventListener('wheel', stopGhost, { passive: true, once: true });
 addEventListener('touchstart', stopGhost, { passive: true, once: true });
 addEventListener('pointerdown', stopGhost, { passive: true, once: true });

@@ -1,13 +1,16 @@
 /* Fixed upstream CSS, mechanically extracted. */
 html {
-  font-size: 0.7vh;
+  font-size: min(0.7vh, calc((100vw - 24px) / 96));
 }
 
 body {
   color: #190d23;
   font-size: 12rem;
   font-family: "Courier New";
-  height: 300vh;
+  height: 100%;
+  margin: 0;
+  overflow: hidden;
+  timeline-scope: --sk-flip;
 }
 
 screen *, screen *:before, screen *:after {
@@ -47,7 +50,7 @@ text span, text flip {
 }
 text flip {
   animation: flip linear;
-  animation-timeline: scroll();
+  animation-timeline: --sk-flip;
 }
 
 @keyframes flip {
@@ -185,7 +188,7 @@ scroll shadow {
   animation: shadow 1s linear forwards;
 }
 scroll card, scroll card:before, scroll card:after, scroll shadow, scroll input {
-  animation-timeline: scroll();
+  animation-timeline: --sk-flip;
 }
 
 @keyframes hide {
